@@ -1,0 +1,106 @@
+/* Import Bootstrap CSS */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Custom Variables & Bootstrap Overrides */
+:root {
+    /* Theme Colors */
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --success-color: #00b894;
+    --info-color: #0984e3;
+    --warning-color: #fdcb6e;
+    --danger-color: #d63031;
+    --light-color: #ffffff;
+    --dark-color: #2d3436;
+
+    /* Glassmorphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --card-radius: 20px;
+    --transition-speed: 0.3s;
+
+    /* Font */
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+    /* Bootstrap Override via CSS Variables (where supported) */
+    --bs-body-bg: #eef2f5;
+    --bs-body-color: #495057;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    transition: background 0.5s ease;
+    font-family: var(--bs-body-font-family);
+}
+
+/* Glass Card Utility */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--glass-shadow);
+    transition: transform var(--transition-speed) ease,
+        box-shadow var(--transition-speed) ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+}
+
+/* Specific Component Styles */
+.weather-icon {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.forecast-item {
+    transition: transform 0.2s ease;
+}
+
+.forecast-item:hover {
+    transform: scale(1.05);
+}
+
+/* Utility to hide scrollbar but keep functionality */
+.overflow-auto::-webkit-scrollbar {
+    display: none;
+}
+.overflow-auto {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    --glass-bg: rgba(30, 30, 40, 0.7);
+    background: linear-gradient(135deg, #2d3436 0%, #000000 100%);
+    color: #dfe6e9;
+
+    /* Bootstrap Dark overrides if needed, or manual color changes */
+    --bs-body-color: #dfe6e9;
+}
+
+body.dark-mode .glass-card {
+    border-color: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+body.dark-mode .form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+}
+
+body.dark-mode .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.dark-mode .text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
